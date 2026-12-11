@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Amor 阿莫 | 项目列表</title>
-<meta name="description" content="Amor 阿莫项目列表页，收录教育 SaaS、竞赛系统、增长电商与出行体验优化等代表项目。" />
+<meta name="description" content="Amor 阿莫项目列表页，收录生活方式小程序、教育 SaaS、竞赛系统、增长电商与出行体验优化等代表项目。" />
 <style>
 :root {
 --bg: #060706;
@@ -156,6 +156,43 @@ flex-wrap: wrap;
 gap: 10px;
 padding-top: 10px;
 }
+.project-filter {
+display: inline-flex;
+flex-wrap: wrap;
+gap: 4px;
+padding: 4px;
+border: 1px solid var(--line);
+border-radius: 999px;
+background: rgba(255,255,255,.03);
+backdrop-filter: blur(18px);
+margin-bottom: 24px;
+}
+.filter-tab {
+appearance: none;
+border: 0;
+border-radius: 999px;
+background: transparent;
+padding: 10px 18px;
+font: inherit;
+font-size: 11px;
+font-weight: 800;
+letter-spacing: .14em;
+text-transform: uppercase;
+color: rgba(243,240,232,.44);
+cursor: pointer;
+transition: color .35s var(--ease), background .35s var(--ease);
+}
+.filter-tab:hover {
+color: rgba(243,240,232,.82);
+}
+.filter-tab[aria-selected="true"] {
+background: var(--orange);
+color: var(--bg);
+}
+.filter-tab:focus-visible {
+outline: 2px solid rgba(255,90,31,.6);
+outline-offset: 2px;
+}
 .stat-grid {
 display: grid;
 gap: 14px;
@@ -229,6 +266,19 @@ height: 7px;
 border-radius: 999px;
 background: var(--orange);
 box-shadow: 0 0 20px rgba(255,90,31,.42);
+}
+.project-category {
+display: inline-flex;
+align-items: center;
+color: rgba(255,90,31,.92);
+}
+.project-category::after {
+content: "·";
+margin: 0 .42em;
+color: rgba(243,240,232,.28);
+}
+.project-card[hidden] {
+display: none;
 }
 .project-header {
 display: flex;
@@ -378,8 +428,10 @@ padding: 20px;
       <div>
         <p class="eyebrow">Project Index</p>
         <h1>项目列表</h1>
-        <p>这里收录了 4 个具有代表性的项目实践，覆盖教育 SaaS、实训竞赛、增长电商与出行体验优化等方向，集中呈现我在产品策略、体验设计、业务增长与项目落地中的思考与成果。</p>
+        <p>这里收录了 6 个具有代表性的项目实践，覆盖 VibeCoding 实验、生活方式小程序、教育 SaaS、实训竞赛、增长电商与出行体验优化等方向，集中呈现我在产品策略、体验设计、业务增长与项目落地中的思考与成果。</p>
         <div class="jump-links">
+          <a class="pill-link" href="#weekproject">周末出逃指南</a>
+          <a class="pill-link" href="#moyu-xiaochoupai">摸鱼小丑牌</a>
           <a class="pill-link" href="#youyouyun">优优云平台</a>
           <a class="pill-link" href="#crossborder-training">实训系统</a>
           <a class="pill-link" href="#huirongke">汇容客</a>
@@ -389,7 +441,7 @@ padding: 20px;
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-label">代表项目</div>
-          <div class="stat-value">04</div>
+          <div class="stat-value">06</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">覆盖方向</div>
@@ -408,14 +460,93 @@ padding: 20px;
   </section>
 
   <main class="projects">
-    <div class="projects-list">
-      <article id="youyouyun" class="project-card">
+    <div class="project-filter" role="tablist" aria-label="项目分类">
+      <button type="button" class="filter-tab" id="filter-all" role="tab" aria-selected="true" aria-controls="projects-list" data-project-tab="all">全部</button>
+      <button type="button" class="filter-tab" id="filter-vibe" role="tab" aria-selected="false" aria-controls="projects-list" tabindex="-1" data-project-tab="vibe">VibeCoding</button>
+      <button type="button" class="filter-tab" id="filter-work" role="tab" aria-selected="false" aria-controls="projects-list" tabindex="-1" data-project-tab="work">企业项目</button>
+    </div>
+    <div class="projects-list" id="projects-list" role="tabpanel" aria-labelledby="filter-all" data-project-list data-filter="all">
+      <article id="weekproject" class="project-card" data-category="vibe">
+        <div class="project-grid">
+          <div class="project-media">
+            <img src="assets/projects/weekproject.png" alt="周末出逃指南项目封面" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <p class="project-tag"><span class="project-category">VibeCoding</span>生活 / 小程序</p>
+            <div class="project-header">
+              <h2 class="project-title">周末出逃指南</h2>
+              <a class="pill-link" href="https://37leu1zx4p84itkdl4j.traesite.cn/" target="_blank" rel="noopener">在线体验 ↗</a>
+            </div>
+            <p class="project-subtitle">为高压都市上班族打造的周末自然放空小程序：压力读数与放空指数三分钟给出走与不走，断联协议、留白配额与生存路线，把「允许自己停下来」做成产品。</p>
+            <div class="metric-row">
+              <span class="metric">0→1</span>
+              <span class="metric">3 分钟出走决策</span>
+              <span class="metric">游戏化机制</span>
+              <span class="metric">微信小程序</span>
+            </div>
+            <div class="section-grid">
+              <section class="detail-section">
+                <h3>项目背景</h3>
+                <p>城市上班族长期处于高压节奏，想去自然里放空，却总被「停不下来的心理惯性、人在自然而心在工作群、休息被行程排满」拦住。现有产品或偏攻略信息流、或偏签到晒图，均未围绕「允许自己停下来」提供帮助。本项目从《周末出逃生存指南》脑暴收敛出 10 个需求单元，完成 PRD 评审拍板（V1.2，20 项拍板）与可交互原型验证。</p>
+              </section>
+              <section class="detail-section">
+                <h3>核心设计与成果</h3>
+                <ul>
+                  <li>压力读数 + 放空指数：睡眠、加班、压力自评与步数合成负荷读数，结合天气与可用时段，3 分钟内给出周末出走决策，主动输入不超过 4 项。</li>
+                  <li>断联协议：勿扰时段、自动回复与紧急白名单 3 步设置完成，为「人在自然而心不在工作群」提供产品化保障。</li>
+                  <li>留白配额与返程缓冲：按半日 / 一日 / 过夜三档模式预留无计划时段，用「不排满」对抗报复性行程。</li>
+                  <li>游戏化生存玩法：生存路线三档难度、技能图鉴点亮、结伴放空节奏共享，让放空本身可持续。</li>
+                  <li>用户自建目的地：接入地图 POI 搜索自动补全类型与单程时长，确认页提供决策信息完整版。</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article id="moyu-xiaochoupai" class="project-card" data-category="vibe">
+        <div class="project-grid">
+          <div class="project-media">
+            <img src="assets/projects/moyu-xiaochoupai.png" alt="摸鱼小丑牌项目封面" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <p class="project-tag"><span class="project-category">VibeCoding</span>游戏 / 办公伪装</p>
+            <div class="project-header">
+              <h2 class="project-title">摸鱼小丑牌</h2>
+              <a class="pill-link" href="https://37ovt9e81lu7pn1nbgo.traesite.cn" target="_blank" rel="noopener">在线体验 ↗</a>
+            </div>
+            <p class="project-subtitle">一款伪装成企业 IM 与 Excel 的 Balatro 风格卡牌 Roguelike：出牌是「发送消息」、弃牌是「删除」、小丑牌是「物资申领」，一路打通 8 个底注；三套皮肤都是完整可玩的界面，Alt+Tab 一秒切回工作。</p>
+            <div class="metric-row">
+              <span class="metric">0→1 独立开发</span>
+              <span class="metric">3 套可玩皮肤</span>
+              <span class="metric">8 个底注</span>
+              <span class="metric">22 张小丑牌</span>
+            </div>
+            <div class="section-grid">
+              <section class="detail-section">
+                <h3>项目背景</h3>
+                <p>做这个的初衷很朴素：上班摸鱼，缺的不是游戏，是「看起来在工作」。打开后没有牌桌，只有公司内网的 IM：左侧会话列表、群里聊项目进度、右侧群看板；切到表格皮肤，又变成一份企业 Excel。玩法内核仍是 Balatro：每回合选最多 5 张牌凑牌型，靠「筹码 × 倍率」冲过盲注目标，结算拿钱去商店买小丑牌叠加成，一路打通 8 个底注。</p>
+              </section>
+              <section class="detail-section">
+                <h3>核心设计与成果</h3>
+                <ul>
+                  <li>双场景伪装：IM 与 Excel 两套办公界面都一比一可玩，不是贴图——联系人、未读红点、输入框、正在输入状态，以及标题栏、公式栏、行列号、sheet 页签，全部与游戏状态一一对应。</li>
+                  <li>操作语义映射：出牌对应「发送消息 / 执行」，弃牌对应「删除 / 退回」，小丑牌对应「物资申领 / 采购申请」，计分对应「费用明细」，让牌局在观感上融入真实工作流。</li>
+                  <li>完整玩法闭环：8 个底注 × 小盲注 / 大盲注 / Boss 盲注，4 次出牌、3 次弃牌、8 张手牌；9 种牌型、22 张小丑牌与 10 种 Boss 限制，配合商店购买、刷新、卖出与利息经济。</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article id="youyouyun" class="project-card" data-category="work">
         <div class="project-grid">
           <div class="project-media">
             <img src="assets/projects/youyouyun.png" alt="优优云平台项目封面" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
-            <p class="project-tag">教育 SaaS</p>
+            <p class="project-tag"><span class="project-category">企业项目</span>教育 SaaS</p>
             <div class="project-header">
               <h2 class="project-title">优优云平台</h2>
             </div>
@@ -446,13 +577,13 @@ padding: 20px;
         </div>
       </article>
 
-      <article id="crossborder-training" class="project-card">
+      <article id="crossborder-training" class="project-card" data-category="work">
         <div class="project-grid">
           <div class="project-media">
             <img src="assets/projects/crossborder-training.png" alt="跨境电商经营模拟沙盘项目封面" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
-            <p class="project-tag">教育 / 竞赛</p>
+            <p class="project-tag"><span class="project-category">企业项目</span>教育 / 竞赛</p>
             <div class="project-header">
               <h2 class="project-title">跨境电商经营模拟沙盘</h2>
             </div>
@@ -485,15 +616,16 @@ padding: 20px;
         </div>
       </article>
 
-      <article id="huirongke" class="project-card">
+      <article id="huirongke" class="project-card" data-category="work">
         <div class="project-grid">
           <div class="project-media">
             <img src="assets/projects/huirongke.png" alt="汇容客项目封面" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
-            <p class="project-tag">增长 / 电商</p>
+            <p class="project-tag"><span class="project-category">企业项目</span>增长 / 电商</p>
             <div class="project-header">
               <h2 class="project-title">汇容客</h2>
+              <a class="pill-link" href="https://www.zcool.com.cn/work/ZNTUyMTgyNjg=.html" target="_blank" rel="noopener">作品集 · 站酷 ↗</a>
             </div>
             <p class="project-subtitle">围绕增长与交易转化，推进 App 体验重构，并落地 Web 与小程序从 0 到 1 的产品构建。</p>
             <div class="metric-row">
@@ -522,15 +654,16 @@ padding: 20px;
         </div>
       </article>
 
-      <article id="ole-travel" class="project-card">
+      <article id="ole-travel" class="project-card" data-category="work">
         <div class="project-grid">
           <div class="project-media">
             <img src="assets/projects/ole-travel.png" alt="欧了出行项目封面" loading="lazy" decoding="async">
           </div>
           <div class="project-body">
-            <p class="project-tag">战略 / 体验</p>
+            <p class="project-tag"><span class="project-category">企业项目</span>战略 / 体验</p>
             <div class="project-header">
               <h2 class="project-title">欧了出行</h2>
+              <a class="pill-link" href="https://www.zcool.com.cn/work/ZNDY1NjgzMDQ=.html" target="_blank" rel="noopener">作品集 · 站酷 ↗</a>
             </div>
             <p class="project-subtitle">参与增长瓶颈期的重新定位与体验优化研究，确定核心竞争点并输出多触点优化方向。</p>
             <div class="metric-row">
@@ -573,5 +706,45 @@ padding: 20px;
     </div>
   </section>
 </div>
+<script>
+  const projectTabs = Array.from(document.querySelectorAll("[data-project-tab]"));
+  const projectList = document.querySelector("[data-project-list]");
+  const projectCards = Array.from(projectList.querySelectorAll(".project-card"));
+
+  function activateProjectTab(name, focusTab) {
+    const active = projectTabs.find((tab) => tab.dataset.projectTab === name);
+    if (!active) return;
+
+    projectTabs.forEach((tab) => {
+      const isActive = tab === active;
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+
+    projectList.dataset.filter = name;
+    projectList.setAttribute("aria-labelledby", `filter-${name}`);
+    projectCards.forEach((card) => {
+      card.hidden = name !== "all" && card.dataset.category !== name;
+    });
+  }
+
+  projectTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateProjectTab(tab.dataset.projectTab));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const next = projectTabs[(index + direction + projectTabs.length) % projectTabs.length];
+      activateProjectTab(next.dataset.projectTab, true);
+    });
+  });
+
+  document.querySelectorAll(".jump-links a").forEach((link) => {
+    link.addEventListener("click", () => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (target?.hidden) activateProjectTab(target.dataset.category);
+    });
+  });
+</script>
 </body>
 </html>

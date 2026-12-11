@@ -320,6 +320,16 @@ letter-spacing: .14em;
 text-transform: uppercase;
 color: rgba(243,240,232,.34);
 }
+.project-category {
+display: inline-flex;
+align-items: center;
+color: rgba(255,90,31,.92);
+}
+.project-category::after {
+content: "·";
+margin: 0 .42em;
+color: rgba(243,240,232,.28);
+}
 .note-card::after {
 content: "";
 position: absolute;
@@ -740,14 +750,14 @@ transform: none !important;
           <p class="section-label mb-8">代表项目</p>
           <h2 class="text-5xl font-semibold leading-[0.95] tracking-[-0.08em] md:text-6xl">精选项目集</h2>
           <p class="mt-6 max-w-72 text-sm font-medium leading-[1.7] text-[#f3f0e8]/56">
-            以下项目内容参考过往项目介绍整理，覆盖教育 SaaS、竞赛系统、增长电商与出行体验优化。
+            从企业级产品到 VibeCoding 实验：覆盖教育 SaaS 重构、增长电商 0→1，以及一个从想法到上线的周末放空小程序。
           </p>
           <a href="projects.html" class="magnetic-button mt-8 inline-flex rounded-full border border-[#f3f0e8]/12 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em]">了解更多</a>
         </div>
 
         <div class="relative md:col-span-5 md:col-start-4">
           <div class="relative flex min-h-[520px] items-center justify-center">
-            <span class="masked-number text-[13rem] font-black leading-none tracking-[-0.09em] md:text-[24rem] lg:text-[29rem]" style="--number-image: url('assets/remote/unsplash-photo-1551836022.jpg')">04</span>
+            <span class="masked-number text-[13rem] font-black leading-none tracking-[-0.09em] md:text-[24rem] lg:text-[29rem]" style="--number-image: url('assets/remote/unsplash-photo-1551836022.jpg')">03</span>
             <img src="assets/remote/bf697fb6-c82a-4c34-95ec-cbfc47b8622f_3840w.png" alt="Project preview one" class="project-card absolute left-0 top-14 hidden h-44 w-72 rotate-[-14deg] rounded-[18px] border border-[#f3f0e8]/10 object-cover md:block">
             <img src="assets/remote/095918f0-0508-4c1f-867f-ec46e9f0720d_3840w.png" alt="Project preview two" class="project-card absolute right-4 top-6 hidden h-44 w-72 rotate-[10deg] rounded-[18px] border border-[#f3f0e8]/10 object-cover md:block">
           </div>
@@ -755,30 +765,26 @@ transform: none !important;
 
         <div data-reveal class="md:col-span-4">
           <p class="text-xs font-bold uppercase tracking-[0.12em] text-[#f3f0e8]/62">精选条目</p>
-          <div class="featured-project-list mt-8">
+          <div class="featured-project-list mt-6">
             <article class="featured-project-card">
-              <p class="featured-project-tag">教育 SaaS</p>
+              <p class="featured-project-tag"><span class="project-category">VibeCoding</span>生活 / 小程序</p>
+              <h3 class="featured-project-title">周末出逃指南</h3>
+              <p class="featured-project-desc">为高压都市上班族打造的周末自然放空小程序：压力读数与放空指数三分钟给出走与不走，断联协议、留白配额与生存路线，把「允许自己停下来」做成产品。</p>
+              <p class="featured-project-meta">0-1 产品设计 / PRD / 游戏化机制</p>
+              <a href="https://37leu1zx4p84itkdl4j.traesite.cn/" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-[#ff5a1f] transition hover:text-[#f3f0e8]">在线体验 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>
+            </article>
+            <article class="featured-project-card">
+              <p class="featured-project-tag"><span class="project-category">企业项目</span>教育 SaaS</p>
               <h3 class="featured-project-title">优优云平台</h3>
               <p class="featured-project-desc">主导平台从 2.x 到 4.x 的重构规划与交付落地，把复杂开课流程收敛为更易上手的三步体验。</p>
               <p class="featured-project-meta">重构规划 / 体验优化 / 交付管理</p>
             </article>
             <article class="featured-project-card">
-              <p class="featured-project-tag">教育 / 竞赛</p>
-              <h3 class="featured-project-title">跨境电商经营模拟沙盘</h3>
-              <p class="featured-project-desc">从 0 到 1 搭建教学、竞赛与游戏化一体化平台，基于真实岗位任务设计训练与考核机制。</p>
-              <p class="featured-project-meta">0-1 系统设计 / 岗位调研 / 竞赛机制</p>
-            </article>
-            <article class="featured-project-card">
-              <p class="featured-project-tag">增长 / 电商</p>
+              <p class="featured-project-tag"><span class="project-category">企业项目</span>增长 / 电商</p>
               <h3 class="featured-project-title">汇容客</h3>
               <p class="featured-project-desc">围绕增长与交易转化，推动 App 调性重构，并落地 B2B 商城 Web 与营销小程序的 0 到 1 构建。</p>
               <p class="featured-project-meta">增长分析 / 用研 / 多端产品</p>
-            </article>
-            <article class="featured-project-card">
-              <p class="featured-project-tag">战略 / 体验</p>
-              <h3 class="featured-project-title">欧了出行</h3>
-              <p class="featured-project-desc">在增长瓶颈期通过市场、竞品与用户研究寻找核心竞争点，明确女性出行方向与触点优化方案。</p>
-              <p class="featured-project-meta">市场研究 / 用户旅程 / 体验优化</p>
+              <a href="https://www.zcool.com.cn/work/ZNTUyMTgyNjg=.html" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-[#ff5a1f] transition hover:text-[#f3f0e8]">作品集 · 站酷 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></a>
             </article>
           </div>
         </div>
